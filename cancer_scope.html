@@ -31,16 +31,9 @@
   --shadow-lg: 0 8px 32px rgba(28,26,23,0.12), 0 2px 8px rgba(28,26,23,0.08);
 }
 
-html, body {
-  height: 100%;
-  font-family: 'Outfit', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  font-size: 14px;
-  line-height: 1.5;
-}
+html, body { height: 100%; font-family: 'Outfit', sans-serif; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.5; }
 
-gitbody::before {
+body::before {
   content: '';
   position: fixed;
   inset: 0;
@@ -51,11 +44,8 @@ gitbody::before {
   z-index: 0;
 }
 
-/* ── LAYOUT ── */
 .page { position: relative; z-index: 1; min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; }
 
-/* ── HEADER ── */
-/* ── HEADERR ── */
 header {
   padding: 1.25rem 2.5rem;
   display: flex;
@@ -69,75 +59,34 @@ header {
   z-index: 100;
 }
 
-.logo {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-}
+.logo { display: flex; align-items: baseline; gap: 10px; }
+.logo-mark { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--text); letter-spacing: -0.02em; }
+.logo-mark em { font-style: italic; color: var(--accent); }
+.logo-tag { font-size: 11px; color: var(--text3); font-weight: 400; letter-spacing: 0.04em; }
 
-.logo-mark {
-  font-family: 'DM Serif Display', serif;
-  font-size: 22px;
-  color: var(--text);
-  letter-spacing: -0.02em;
-}
-
-.logo-mark em {
-  font-style: italic;
-  color: var(--accent);
-}
-
-.logo-tag {
-  font-size: 11px;
-  color: var(--text3);
-  font-weight: 400;
-  letter-spacing: 0.04em;
-}
-
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-}
+.header-right { display: flex; align-items: center; gap: 1.5rem; }
 
 .model-pill {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--card2);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 5px 12px;
-  font-size: 12px;
-  color: var(--text2);
-  font-family: 'DM Mono', monospace;
+  display: flex; align-items: center; gap: 6px;
+  background: var(--card2); border: 1px solid var(--border);
+  border-radius: 999px; padding: 5px 12px;
+  font-size: 12px; color: var(--text2); font-family: 'DM Mono', monospace;
 }
 
 .model-pill-dot {
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 0 2px rgba(26,107,60,0.2);
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--green); box-shadow: 0 0 0 2px rgba(26,107,60,0.2);
   animation: pulse 2s ease-in-out infinite;
 }
 
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
-}
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
 
 .status-badge {
-  font-size: 11px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  color: var(--text3);
-  background: var(--bg2);
-  font-weight: 500;
-  letter-spacing: 0.03em;
+  font-size: 11px; padding: 4px 10px; border-radius: 999px;
+  border: 1px solid var(--border); color: var(--text3);
+  background: var(--bg2); font-weight: 500; letter-spacing: 0.03em;
 }
 
-/* ── MAIN ── */
 main {
   padding: 2rem 2.5rem;
   display: grid;
@@ -146,395 +95,133 @@ main {
   align-items: start;
 }
 
-/* ── CARDS ── */
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  box-shadow: var(--shadow);
-  overflow: hidden;
-}
-
-.card-header {
-  padding: 1rem 1.25rem 0.75rem;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.card-title {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text3);
-}
-
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
+.card-header { padding: 1rem 1.25rem 0.75rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.card-title { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text3); }
 .card-body { padding: 1.25rem; }
 
-/* ── LEFT COLUMN ── */
 .left-col { display: flex; flex-direction: column; gap: 1.25rem; }
 
-/* model selector */
 .model-selector { display: flex; flex-direction: column; gap: 8px; }
 
 .model-opt {
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px 14px;
-  cursor: pointer;
-  background: var(--card2);
-  transition: all 0.2s;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  position: relative;
-  overflow: hidden;
+  border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+  cursor: pointer; background: var(--card2); transition: all 0.2s;
+  display: flex; align-items: center; gap: 12px;
+  position: relative; overflow: hidden;
 }
-
-.model-opt::before {
-  content: '';
-  position: absolute;
-  left: 0; top: 0; bottom: 0;
-  width: 3px;
-  background: transparent;
-  transition: background 0.2s;
-}
-
+.model-opt::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: transparent; transition: background 0.2s; }
 .model-opt:hover { background: var(--bg2); border-color: var(--border2); }
 .model-opt.active { border-color: var(--accent); background: var(--accent-bg); }
 .model-opt.active::before { background: var(--accent); }
 
-.model-icon {
-  width: 36px; height: 36px;
-  border-radius: 8px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 18px;
-  flex-shrink: 0;
-}
-
+.model-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
 .model-opt:first-child .model-icon { background: rgba(192,57,43,0.1); }
 .model-opt:last-child .model-icon { background: rgba(180,83,9,0.1); }
-
 .model-info { flex: 1; }
 .model-name { font-size: 13px; font-weight: 600; color: var(--text); }
 .model-acc { font-size: 11px; color: var(--text3); margin-top: 1px; }
-
-.model-check {
-  width: 18px; height: 18px;
-  border-radius: 50%;
-  border: 1.5px solid var(--border2);
-  display: flex; align-items: center; justify-content: center;
-  transition: all 0.2s;
-}
-
-.model-opt.active .model-check {
-  background: var(--accent);
-  border-color: var(--accent);
-}
-
-.model-opt.active .model-check::after {
-  content: '';
-  width: 6px; height: 4px;
-  border-left: 1.5px solid white;
-  border-bottom: 1.5px solid white;
-  transform: rotate(-45deg) translateY(-1px);
-  display: block;
-}
-
-/* accuracy bars */
 .acc-bar-row { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
 .acc-bar-bg { flex: 1; height: 4px; background: var(--bg3); border-radius: 99px; overflow: hidden; }
 .acc-bar-fill { height: 100%; border-radius: 99px; background: var(--accent); }
 .acc-val { font-size: 11px; font-family: 'DM Mono', monospace; color: var(--text2); width: 30px; text-align: right; }
 
-/* endpoint */
-.endpoint-input {
-  width: 100%;
-  font-size: 12px;
-  font-family: 'DM Mono', monospace;
-  padding: 9px 11px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg2);
-  color: var(--text);
-  outline: none;
-  transition: border-color 0.2s;
-}
+.model-check { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--border2); display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+.model-opt.active .model-check { background: var(--accent); border-color: var(--accent); }
+.model-opt.active .model-check::after { content: ''; width: 6px; height: 4px; border-left: 1.5px solid white; border-bottom: 1.5px solid white; transform: rotate(-45deg) translateY(-1px); display: block; }
+
+.endpoint-input { width: 100%; font-size: 12px; font-family: 'DM Mono', monospace; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg2); color: var(--text); outline: none; transition: border-color 0.2s; }
 .endpoint-input:focus { border-color: var(--border2); }
 .endpoint-input::placeholder { color: var(--text3); }
 
 .btn-row { display: flex; gap: 8px; margin-top: 8px; }
 
-.btn {
-  font-size: 12px;
-  font-weight: 500;
-  padding: 8px 14px;
-  border-radius: 8px;
-  border: 1px solid var(--border2);
-  background: var(--card2);
-  color: var(--text2);
-  cursor: pointer;
-  transition: all 0.15s;
-  font-family: 'Outfit', sans-serif;
-  white-space: nowrap;
-}
+.btn { font-size: 12px; font-weight: 500; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border2); background: var(--card2); color: var(--text2); cursor: pointer; transition: all 0.15s; font-family: 'Outfit', sans-serif; white-space: nowrap; }
 .btn:hover { background: var(--bg3); }
-.btn.primary {
-  background: var(--text);
-  color: var(--card2);
-  border-color: var(--text);
-  flex: 1;
-}
+.btn.primary { background: var(--text); color: var(--card2); border-color: var(--text); flex: 1; }
 .btn.primary:hover { opacity: 0.85; }
 .btn.primary:disabled { opacity: 0.35; cursor: not-allowed; }
 .btn.success { background: var(--green-bg); color: var(--green); border-color: rgba(26,107,60,0.25); }
 .btn.danger { background: var(--accent-bg); color: var(--accent); border-color: rgba(192,57,43,0.25); }
 
-.conn-status {
-  font-size: 11px;
-  color: var(--text3);
-  margin-top: 6px;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
+.conn-status { font-size: 11px; color: var(--text3); margin-top: 6px; display: flex; align-items: center; gap: 5px; }
 .conn-status.ok { color: var(--green); }
 .conn-status.err { color: var(--accent); }
 .conn-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
 
-/* stats row */
+.proxy-note { margin-top: 10px; background: var(--green-bg); border: 1px solid rgba(26,107,60,0.2); border-radius: 8px; padding: 8px 10px; font-size: 11px; color: var(--green); display: flex; gap: 6px; align-items: flex-start; line-height: 1.5; }
+.proxy-note-icon { flex-shrink: 0; }
+
 .stats-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-.stat-box {
-  background: var(--card2);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 12px;
-  text-align: center;
-}
+.stat-box { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; text-align: center; }
 .stat-val { font-size: 18px; font-weight: 600; color: var(--text); font-family: 'DM Mono', monospace; }
 .stat-lbl { font-size: 10px; color: var(--text3); margin-top: 2px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
 
-/* ── MIDDLE COLUMN ── */
 .mid-col { display: flex; flex-direction: column; gap: 1.25rem; }
 
-/* drop zone */
 .drop-zone {
-  border: 2px dashed var(--border2);
-  border-radius: 14px;
-  background: var(--card2);
-  min-height: 340px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.2s;
-  position: relative;
-  overflow: hidden;
+  border: 2px dashed var(--border2); border-radius: 14px; background: var(--card2);
+  min-height: 340px; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; cursor: pointer; transition: all 0.2s;
+  position: relative; overflow: hidden;
 }
-
 .drop-zone:hover { border-color: var(--accent); background: var(--accent-bg); }
 .drop-zone.drag { border-color: var(--accent); background: var(--accent-bg); }
 .drop-zone.has-img { border-style: solid; border-color: var(--border); }
 
-.drop-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  padding: 2rem;
-  text-align: center;
-}
-
-.drop-icon-wrap {
-  width: 64px; height: 64px;
-  border-radius: 16px;
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  display: flex; align-items: center; justify-content: center;
-}
-
+.drop-content { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 2rem; text-align: center; }
+.drop-icon-wrap { width: 64px; height: 64px; border-radius: 16px; background: var(--bg2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; }
 .drop-icon-wrap svg { width: 28px; height: 28px; stroke: var(--text3); fill: none; stroke-width: 1.5; }
 .drop-title { font-size: 15px; font-weight: 500; color: var(--text); }
 .drop-sub { font-size: 12px; color: var(--text3); line-height: 1.6; }
 .drop-sub span { color: var(--accent); font-weight: 500; }
+.drop-formats { display: flex; gap: 6px; margin-top: 4px; }
+.fmt-tag { font-size: 10px; font-family: 'DM Mono', monospace; background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; padding: 2px 7px; color: var(--text3); }
 
-.drop-formats {
-  display: flex;
-  gap: 6px;
-  margin-top: 4px;
-}
+.preview-img { width: 100%; height: 340px; object-fit: cover; border-radius: 12px; display: none; }
 
-.fmt-tag {
-  font-size: 10px;
-  font-family: 'DM Mono', monospace;
-  background: var(--bg3);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 2px 7px;
-  color: var(--text3);
-}
-
-.preview-img {
-  width: 100%;
-  height: 340px;
-  object-fit: cover;
-  border-radius: 12px;
-  display: none;
-}
-
-.img-overlay {
-  position: absolute;
-  bottom: 12px; right: 12px;
-  background: rgba(28,26,23,0.75);
-  backdrop-filter: blur(8px);
-  border-radius: 8px;
-  padding: 6px 10px;
-  display: none;
-  gap: 6px;
-  align-items: center;
-}
-
+.img-overlay { position: absolute; bottom: 12px; right: 12px; background: rgba(28,26,23,0.75); backdrop-filter: blur(8px); border-radius: 8px; padding: 6px 10px; display: none; gap: 6px; align-items: center; }
 .img-overlay.show { display: flex; }
 .img-overlay span { font-size: 11px; color: rgba(255,255,255,0.85); }
-.img-overlay button {
-  font-size: 10px;
-  background: rgba(255,255,255,0.15);
-  border: none;
-  border-radius: 4px;
-  padding: 2px 7px;
-  color: white;
-  cursor: pointer;
-  font-family: 'Outfit', sans-serif;
-}
+.img-overlay button { font-size: 10px; background: rgba(255,255,255,0.15); border: none; border-radius: 4px; padding: 2px 7px; color: white; cursor: pointer; font-family: 'Outfit', sans-serif; }
 .img-overlay button:hover { background: rgba(255,255,255,0.25); }
 
-/* analyze button big */
 .analyze-big {
-  width: 100%;
-  padding: 13px;
-  font-size: 14px;
-  font-weight: 600;
-  border-radius: 12px;
-  border: none;
+  width: 100%; padding: 13px; font-size: 14px; font-weight: 600;
+  border-radius: 12px; border: none;
   background: linear-gradient(135deg, #1c1a17 0%, #2d2a25 100%);
-  color: #efede8;
-  cursor: pointer;
-  transition: all 0.2s;
-  font-family: 'Outfit', sans-serif;
-  letter-spacing: 0.01em;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
+  color: #efede8; cursor: pointer; transition: all 0.2s;
+  font-family: 'Outfit', sans-serif; letter-spacing: 0.01em;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
   box-shadow: 0 4px 16px rgba(28,26,23,0.2);
 }
-
 .analyze-big:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(28,26,23,0.25); }
 .analyze-big:active:not(:disabled) { transform: translateY(0); }
 .analyze-big:disabled { opacity: 0.3; cursor: not-allowed; box-shadow: none; transform: none; }
 .analyze-big svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
 
-/* loading */
-.analyze-spinner {
-  width: 16px; height: 16px;
-  border: 2px solid rgba(239,237,232,0.3);
-  border-top-color: #efede8;
-  border-radius: 50%;
-  animation: spin 0.7s linear infinite;
-  display: none;
-}
+.analyze-spinner { width: 16px; height: 16px; border: 2px solid rgba(239,237,232,0.3); border-top-color: #efede8; border-radius: 50%; animation: spin 0.7s linear infinite; display: none; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* ── RIGHT COLUMN ── */
 .right-col { display: flex; flex-direction: column; gap: 1.25rem; }
 
-/* result card */
-.result-empty {
-  min-height: 220px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  color: var(--text3);
-  font-size: 13px;
-  text-align: center;
-  padding: 1.5rem;
-}
-
+.result-empty { min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--text3); font-size: 13px; text-align: center; padding: 1.5rem; }
 .result-empty svg { width: 40px; height: 40px; stroke: var(--border2); fill: none; stroke-width: 1.2; }
 
-.result-loading {
-  min-height: 220px;
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-}
-
-.big-spinner {
-  width: 40px; height: 40px;
-  border: 3px solid var(--border2);
-  border-top-color: var(--accent);
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-}
+.result-loading { min-height: 220px; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+.big-spinner { width: 40px; height: 40px; border: 3px solid var(--border2); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
 
 .result-content { display: none; }
 
-.result-verdict-banner {
-  border-radius: 12px;
-  padding: 1.25rem;
-  margin-bottom: 1rem;
-  position: relative;
-  overflow: hidden;
-}
+.result-verdict-banner { border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; position: relative; overflow: hidden; }
+.result-verdict-banner::before { content: ''; position: absolute; inset: 0; opacity: 0.06; background: radial-gradient(ellipse at top left, white, transparent); }
+.result-verdict-banner.cancer { background: linear-gradient(135deg, #c0392b, #e74c3c); box-shadow: 0 4px 20px rgba(192,57,43,0.3); }
+.result-verdict-banner.normal { background: linear-gradient(135deg, #1a6b3c, #27ae60); box-shadow: 0 4px 20px rgba(26,107,60,0.3); }
 
-.result-verdict-banner::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  opacity: 0.06;
-  background: radial-gradient(ellipse at top left, white, transparent);
-}
+.verdict-label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.75); margin-bottom: 4px; }
+.verdict-text { font-family: 'DM Serif Display', serif; font-size: 24px; color: white; line-height: 1.2; }
+.verdict-sub { font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 6px; }
 
-.result-verdict-banner.cancer {
-  background: linear-gradient(135deg, #c0392b, #e74c3c);
-  box-shadow: 0 4px 20px rgba(192,57,43,0.3);
-}
-
-.result-verdict-banner.normal {
-  background: linear-gradient(135deg, #1a6b3c, #27ae60);
-  box-shadow: 0 4px 20px rgba(26,107,60,0.3);
-}
-
-.verdict-label {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.75);
-  margin-bottom: 4px;
-}
-
-.verdict-text {
-  font-family: 'DM Serif Display', serif;
-  font-size: 24px;
-  color: white;
-  line-height: 1.2;
-}
-
-.verdict-sub {
-  font-size: 12px;
-  color: rgba(255,255,255,0.7);
-  margin-top: 6px;
-}
-
-/* confidence */
 .conf-section { margin-bottom: 1rem; }
 .conf-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
 .conf-lbl { font-size: 11px; color: var(--text3); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; }
@@ -544,99 +231,26 @@ main {
 .conf-bar-fill.cancer { background: linear-gradient(90deg, var(--accent), var(--accent2)); }
 .conf-bar-fill.normal { background: linear-gradient(90deg, var(--green), #27ae60); }
 
-/* detail rows */
 .detail-rows { display: flex; flex-direction: column; gap: 6px; }
-.detail-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 8px 10px;
-  background: var(--card2);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font-size: 12px;
-}
+.detail-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: var(--card2); border: 1px solid var(--border); border-radius: 8px; font-size: 12px; }
 .detail-key { color: var(--text3); }
 .detail-val { font-weight: 500; color: var(--text); font-family: 'DM Mono', monospace; font-size: 11px; }
 .detail-val.cancer-tag { color: var(--accent); }
 .detail-val.normal-tag { color: var(--green); }
 
-/* info panel */
-.info-panel {
-  background: var(--blue-bg);
-  border: 1px solid rgba(30,79,163,0.15);
-  border-radius: 12px;
-  padding: 1rem 1.125rem;
-}
-
-.info-title {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--blue);
-  margin-bottom: 8px;
-}
-
-.info-step {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 6px;
-  align-items: flex-start;
-}
-
-.step-num {
-  width: 18px; height: 18px;
-  border-radius: 50%;
-  background: var(--blue);
-  color: white;
-  font-size: 10px;
-  font-weight: 600;
-  display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0;
-  margin-top: 1px;
-}
-
+.info-panel { background: var(--blue-bg); border: 1px solid rgba(30,79,163,0.15); border-radius: 12px; padding: 1rem 1.125rem; }
+.info-title { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--blue); margin-bottom: 8px; }
+.info-step { display: flex; gap: 8px; margin-bottom: 6px; align-items: flex-start; }
+.step-num { width: 18px; height: 18px; border-radius: 50%; background: var(--blue); color: white; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
 .step-text { font-size: 12px; color: var(--text2); line-height: 1.5; }
-.step-text code {
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  background: rgba(30,79,163,0.12);
-  padding: 1px 5px;
-  border-radius: 3px;
-  color: var(--blue);
-}
+.step-text code { font-family: 'DM Mono', monospace; font-size: 10px; background: rgba(30,79,163,0.12); padding: 1px 5px; border-radius: 3px; color: var(--blue); }
 
-/* disclaimer */
-.disclaimer {
-  background: rgba(180,83,9,0.07);
-  border: 1px solid rgba(180,83,9,0.2);
-  border-radius: 10px;
-  padding: 10px 12px;
-  font-size: 11px;
-  color: var(--amber);
-  line-height: 1.6;
-  display: flex;
-  gap: 8px;
-}
+.disclaimer { background: rgba(180,83,9,0.07); border: 1px solid rgba(180,83,9,0.2); border-radius: 10px; padding: 10px 12px; font-size: 11px; color: var(--amber); line-height: 1.6; display: flex; gap: 8px; }
 .disclaimer-icon { font-size: 14px; flex-shrink: 0; }
 
-/* history */
 .history-list { display: flex; flex-direction: column; gap: 6px; }
-.history-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  background: var(--card2);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font-size: 12px;
-  animation: fadeIn 0.3s ease;
-}
-
+.history-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: var(--card2); border: 1px solid var(--border); border-radius: 8px; font-size: 12px; animation: fadeIn 0.3s ease; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
-
 .history-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 .history-dot.cancer { background: var(--accent); }
 .history-dot.normal { background: var(--green); }
@@ -644,17 +258,7 @@ main {
 .history-conf { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text3); }
 .history-empty { font-size: 12px; color: var(--text3); text-align: center; padding: 1rem 0; }
 
-/* ── FOOTER ── */
-footer {
-  padding: 1rem 2.5rem;
-  border-top: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: rgba(239,237,232,0.6);
-  backdrop-filter: blur(8px);
-}
-
+footer { padding: 1rem 2.5rem; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: rgba(239,237,232,0.6); backdrop-filter: blur(8px); }
 .footer-left { font-size: 11px; color: var(--text3); }
 .footer-left strong { color: var(--text2); font-weight: 500; }
 .footer-right { display: flex; gap: 1rem; }
@@ -665,7 +269,6 @@ footer {
 <body>
 <div class="page">
 
-<!-- HEADER -->
 <header>
   <div class="logo">
     <div class="logo-mark">Cancer<em>Scope</em></div>
@@ -680,17 +283,13 @@ footer {
   </div>
 </header>
 
-<!-- MAIN -->
 <main>
 
   <!-- LEFT -->
   <div class="left-col">
 
-    <!-- Model Selection -->
     <div class="card">
-      <div class="card-header">
-        <span class="card-title">Cancer Type</span>
-      </div>
+      <div class="card-header"><span class="card-title">Cancer Type</span></div>
       <div class="card-body">
         <div class="model-selector">
           <div class="model-opt active" onclick="selectType('prostate', this)">
@@ -721,11 +320,8 @@ footer {
       </div>
     </div>
 
-    <!-- Backend -->
     <div class="card">
-      <div class="card-header">
-        <span class="card-title">Backend Connection</span>
-      </div>
+      <div class="card-header"><span class="card-title">Backend Connection</span></div>
       <div class="card-body">
         <input class="endpoint-input" type="text" id="url-input" placeholder="https://xxxx.ngrok-free.app" />
         <div class="btn-row">
@@ -736,14 +332,15 @@ footer {
           <span class="conn-dot"></span>
           <span id="conn-text">Paste your ngrok URL above</span>
         </div>
+        <div class="proxy-note">
+          <span class="proxy-note-icon">🔒</span>
+          <span>Requests are routed via a Cloudflare proxy to bypass browser CORS restrictions.</span>
+        </div>
       </div>
     </div>
 
-    <!-- Session Stats -->
     <div class="card">
-      <div class="card-header">
-        <span class="card-title">Session Stats</span>
-      </div>
+      <div class="card-header"><span class="card-title">Session Stats</span></div>
       <div class="card-body">
         <div class="stats-row">
           <div class="stat-box">
@@ -762,13 +359,12 @@ footer {
       </div>
     </div>
 
-    <!-- Info -->
     <div class="info-panel">
       <div class="info-title">Setup Guide</div>
-      <div class="info-step"><div class="step-num">1</div><div class="step-text">Run Flask server in Colab with <code>threading</code></div></div>
+      <div class="info-step"><div class="step-num">1</div><div class="step-text">Run the Flask server cell in your Colab notebook</div></div>
       <div class="info-step"><div class="step-num">2</div><div class="step-text">Start ngrok: <code>ngrok.connect(5000)</code></div></div>
-      <div class="info-step"><div class="step-num">3</div><div class="step-text">Paste the URL above and click Test</div></div>
-      <div class="info-step"><div class="step-num">4</div><div class="step-text">Upload a histopathology slide image</div></div>
+      <div class="info-step"><div class="step-num">3</div><div class="step-text">Paste the printed ngrok URL above and click Test</div></div>
+      <div class="info-step"><div class="step-num">4</div><div class="step-text">Upload a histopathology slide and analyze</div></div>
     </div>
 
   </div>
@@ -812,7 +408,6 @@ footer {
       <span id="analyze-label">Analyze Slide</span>
     </button>
 
-    <!-- Disclaimer -->
     <div class="disclaimer">
       <span class="disclaimer-icon">⚠</span>
       <span>This tool is for <strong>research purposes only</strong> and is not a substitute for professional medical diagnosis. Always consult a qualified pathologist.</span>
@@ -823,31 +418,26 @@ footer {
   <!-- RIGHT -->
   <div class="right-col">
 
-    <!-- Result -->
     <div class="card">
       <div class="card-header">
         <span class="card-title">Diagnosis Result</span>
         <span id="result-time" style="font-size:11px;color:var(--text3);font-family:'DM Mono',monospace;"></span>
       </div>
       <div class="card-body">
-
         <div class="result-empty" id="result-empty">
           <svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
           <span>Results will appear here after analysis</span>
         </div>
-
         <div class="result-loading" id="result-loading">
           <div class="big-spinner"></div>
           <span style="font-size:13px;color:var(--text3)">Running inference…</span>
         </div>
-
         <div class="result-content" id="result-content">
           <div class="result-verdict-banner" id="verdict-banner">
             <div class="verdict-label" id="verdict-label">—</div>
             <div class="verdict-text" id="verdict-text">—</div>
             <div class="verdict-sub" id="verdict-sub">—</div>
           </div>
-
           <div class="conf-section">
             <div class="conf-header">
               <span class="conf-lbl">Confidence</span>
@@ -857,34 +447,17 @@ footer {
               <div class="conf-bar-fill" id="conf-bar" style="width:0%"></div>
             </div>
           </div>
-
           <div class="detail-rows">
-            <div class="detail-row">
-              <span class="detail-key">Model</span>
-              <span class="detail-val">ConvNeXtV2-Tiny</span>
-            </div>
-            <div class="detail-row">
-              <span class="detail-key">Cancer type</span>
-              <span class="detail-val" id="d-type">—</span>
-            </div>
-            <div class="detail-row">
-              <span class="detail-key">Predicted class</span>
-              <span class="detail-val" id="d-class">—</span>
-            </div>
-            <div class="detail-row" id="d-subtype-row" style="display:none">
-              <span class="detail-key">Subtype</span>
-              <span class="detail-val cancer-tag" id="d-subtype">—</span>
-            </div>
-            <div class="detail-row">
-              <span class="detail-key">Inference time</span>
-              <span class="detail-val" id="d-time">—</span>
-            </div>
+            <div class="detail-row"><span class="detail-key">Model</span><span class="detail-val">ConvNeXtV2-Tiny</span></div>
+            <div class="detail-row"><span class="detail-key">Cancer type</span><span class="detail-val" id="d-type">—</span></div>
+            <div class="detail-row"><span class="detail-key">Predicted class</span><span class="detail-val" id="d-class">—</span></div>
+            <div class="detail-row" id="d-subtype-row" style="display:none"><span class="detail-key">Subtype</span><span class="detail-val cancer-tag" id="d-subtype">—</span></div>
+            <div class="detail-row"><span class="detail-key">Inference time</span><span class="detail-val" id="d-time">—</span></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- History -->
     <div class="card">
       <div class="card-header">
         <span class="card-title">Scan History</span>
@@ -900,205 +473,214 @@ footer {
   </div>
 </main>
 
-<!-- FOOTER -->
 <footer>
   <div class="footer-left">
-    <strong>CancerScope</strong> · Fine-tuned on PANDA & UBC-OCEAN datasets · ConvNeXtV2 backbone
+    <strong>CancerScope</strong> · Fine-tuned on histopathology datasets · ConvNeXtV2 backbone
   </div>
   <div class="footer-right">
     <div class="footer-stat">Prostate acc: <span>95%</span></div>
     <div class="footer-stat">Ovarian acc: <span>86%</span></div>
-    <div class="footer-stat">Model: <span>ConvNeXtV2-Tiny</span></div>
+    <div class="footer-stat">Proxy: <span>Cloudflare Workers</span></div>
   </div>
 </footer>
 
 </div>
 
 <script>
-let selectedType = 'prostate';
-let selectedFile = null;
-let scanCount = 0, cancerCount = 0, normalCount = 0;
-let history = [];
-const H = { 'ngrok-skip-browser-warning': 'true' };
+  // ── PROXY CONFIG ──────────────────────────────────────────────
+  const PROXY = "https://cancerscope-proxy.arya-pratap-chauhan.workers.dev";
 
-function selectType(type, el) {
-  selectedType = type;
-  document.querySelectorAll('.model-opt').forEach(o => o.classList.remove('active'));
-  el.classList.add('active');
-}
-
-function clearUrl() {
-  document.getElementById('url-input').value = '';
-  setConnStatus('', 'Paste your ngrok URL above');
-  document.getElementById('test-btn').textContent = 'Test';
-  document.getElementById('test-btn').className = 'btn';
-  document.getElementById('header-status').textContent = 'Not connected';
-}
-
-function setConnStatus(cls, msg) {
-  const el = document.getElementById('conn-status');
-  el.className = 'conn-status ' + cls;
-  document.getElementById('conn-text').textContent = msg;
-}
-
-async function testConn() {
-  const url = document.getElementById('url-input').value.trim().replace(/\/$/, '');
-  if (!url) return setConnStatus('err', 'Enter a URL first');
-  document.getElementById('test-btn').textContent = '…';
-  setConnStatus('', 'Testing connection…');
-  try {
-    const r = await fetch(url + '/health', { headers: H });
-    const ok = r.ok;
-    document.getElementById('test-btn').textContent = ok ? '✓ Connected' : 'Retry';
-    document.getElementById('test-btn').className = 'btn ' + (ok ? 'success' : 'danger');
-    setConnStatus(ok ? 'ok' : 'err', ok ? 'Backend connected successfully' : 'HTTP ' + r.status);
-    document.getElementById('header-status').textContent = ok ? 'Connected' : 'Error';
-    document.getElementById('header-status').style.color = ok ? 'var(--green)' : 'var(--accent)';
-  } catch(e) {
-    document.getElementById('test-btn').textContent = 'Retry';
-    document.getElementById('test-btn').className = 'btn danger';
-    setConnStatus('err', 'Failed: ' + e.message);
-    document.getElementById('header-status').textContent = 'Connection failed';
+  function proxyUrl(ngrokBase, path) {
+    return `${PROXY}${path}?target=${encodeURIComponent(ngrokBase)}`;
   }
-}
+  // ─────────────────────────────────────────────────────────────
 
-function onDragOver(e) { e.preventDefault(); document.getElementById('drop-zone').classList.add('drag'); }
-function onDragLeave(e) { document.getElementById('drop-zone').classList.remove('drag'); }
-function onDrop(e) {
-  e.preventDefault();
-  document.getElementById('drop-zone').classList.remove('drag');
-  const f = e.dataTransfer.files[0];
-  if (f && f.type.startsWith('image/')) loadFile(f);
-}
-function onFileSelect(inp) { if (inp.files[0]) loadFile(inp.files[0]); }
+  let selectedType = 'prostate';
+  let selectedFile = null;
+  let scanCount = 0, cancerCount = 0, normalCount = 0;
 
-function loadFile(f) {
-  selectedFile = f;
-  const reader = new FileReader();
-  reader.onload = e => {
-    const img = document.getElementById('preview-img');
-    img.src = e.target.result;
-    img.style.display = 'block';
-    document.getElementById('drop-content').style.display = 'none';
-    document.getElementById('drop-zone').classList.add('has-img');
-    document.getElementById('img-overlay').classList.add('show');
-    document.getElementById('overlay-name').textContent = f.name;
-    document.getElementById('img-filename').textContent = f.name;
-    document.getElementById('analyze-btn').disabled = false;
-  };
-  reader.readAsDataURL(f);
-}
+  function selectType(type, el) {
+    selectedType = type;
+    document.querySelectorAll('.model-opt').forEach(o => o.classList.remove('active'));
+    el.classList.add('active');
+  }
 
-function clearImage(e) {
-  e.stopPropagation();
-  selectedFile = null;
-  document.getElementById('preview-img').style.display = 'none';
-  document.getElementById('drop-content').style.display = 'flex';
-  document.getElementById('drop-zone').classList.remove('has-img');
-  document.getElementById('img-overlay').classList.remove('show');
-  document.getElementById('img-filename').textContent = '';
-  document.getElementById('analyze-btn').disabled = true;
-  document.getElementById('file-input').value = '';
-}
+  function clearUrl() {
+    document.getElementById('url-input').value = '';
+    setConnStatus('', 'Paste your ngrok URL above');
+    document.getElementById('test-btn').textContent = 'Test';
+    document.getElementById('test-btn').className = 'btn';
+    document.getElementById('header-status').textContent = 'Not connected';
+    document.getElementById('header-status').style.color = '';
+  }
 
-function setAnalyzing(on) {
-  document.getElementById('analyze-icon').style.display = on ? 'none' : 'block';
-  document.getElementById('analyze-spinner').style.display = on ? 'block' : 'none';
-  document.getElementById('analyze-label').textContent = on ? 'Analyzing…' : 'Analyze Slide';
-  document.getElementById('analyze-btn').disabled = on;
-  document.getElementById('result-empty').style.display = 'none';
-  document.getElementById('result-content').style.display = 'none';
-  document.getElementById('result-loading').style.display = on ? 'flex' : 'none';
-}
+  function setConnStatus(cls, msg) {
+    const el = document.getElementById('conn-status');
+    el.className = 'conn-status ' + cls;
+    document.getElementById('conn-text').textContent = msg;
+  }
 
-async function analyze() {
-  const url = document.getElementById('url-input').value.trim().replace(/\/$/, '');
-  setAnalyzing(true);
-  const fd = new FormData();
-  fd.append('image', selectedFile);
-  fd.append('cancer_type', selectedType);
-  const t0 = Date.now();
-  try {
-    const r = await fetch(url + '/predict', { method: 'POST', body: fd, headers: H });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const data = await r.json();
-    showResult(data, Date.now() - t0);
-  } catch(e) {
+  async function testConn() {
+    const url = document.getElementById('url-input').value.trim().replace(/\/$/, '');
+    if (!url) return setConnStatus('err', 'Enter a URL first');
+    document.getElementById('test-btn').textContent = '…';
+    setConnStatus('', 'Testing via Cloudflare proxy…');
+    try {
+      const r = await fetch(proxyUrl(url, '/health'));
+      const ok = r.ok;
+      document.getElementById('test-btn').textContent = ok ? '✓ Connected' : 'Retry';
+      document.getElementById('test-btn').className = 'btn ' + (ok ? 'success' : 'danger');
+      setConnStatus(ok ? 'ok' : 'err', ok ? 'Backend connected via proxy' : 'HTTP ' + r.status);
+      document.getElementById('header-status').textContent = ok ? 'Connected' : 'Error';
+      document.getElementById('header-status').style.color = ok ? 'var(--green)' : 'var(--accent)';
+    } catch(e) {
+      document.getElementById('test-btn').textContent = 'Retry';
+      document.getElementById('test-btn').className = 'btn danger';
+      setConnStatus('err', 'Failed: ' + e.message);
+      document.getElementById('header-status').textContent = 'Connection failed';
+    }
+  }
+
+  function onDragOver(e) { e.preventDefault(); document.getElementById('drop-zone').classList.add('drag'); }
+  function onDragLeave() { document.getElementById('drop-zone').classList.remove('drag'); }
+  function onDrop(e) {
+    e.preventDefault();
+    document.getElementById('drop-zone').classList.remove('drag');
+    const f = e.dataTransfer.files[0];
+    if (f && f.type.startsWith('image/')) loadFile(f);
+  }
+  function onFileSelect(inp) { if (inp.files[0]) loadFile(inp.files[0]); }
+
+  function loadFile(f) {
+    selectedFile = f;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = document.getElementById('preview-img');
+      img.src = e.target.result;
+      img.style.display = 'block';
+      document.getElementById('drop-content').style.display = 'none';
+      document.getElementById('drop-zone').classList.add('has-img');
+      document.getElementById('img-overlay').classList.add('show');
+      document.getElementById('overlay-name').textContent = f.name;
+      document.getElementById('img-filename').textContent = f.name;
+      document.getElementById('analyze-btn').disabled = false;
+    };
+    reader.readAsDataURL(f);
+  }
+
+  function clearImage(e) {
+    e.stopPropagation();
+    selectedFile = null;
+    document.getElementById('preview-img').style.display = 'none';
+    document.getElementById('drop-content').style.display = 'flex';
+    document.getElementById('drop-zone').classList.remove('has-img');
+    document.getElementById('img-overlay').classList.remove('show');
+    document.getElementById('img-filename').textContent = '';
+    document.getElementById('analyze-btn').disabled = true;
+    document.getElementById('file-input').value = '';
+  }
+
+  function setAnalyzing(on) {
+    document.getElementById('analyze-icon').style.display = on ? 'none' : 'block';
+    document.getElementById('analyze-spinner').style.display = on ? 'block' : 'none';
+    document.getElementById('analyze-label').textContent = on ? 'Analyzing…' : 'Analyze Slide';
+    document.getElementById('analyze-btn').disabled = on;
+    document.getElementById('result-empty').style.display = 'none';
+    document.getElementById('result-content').style.display = 'none';
+    document.getElementById('result-loading').style.display = on ? 'flex' : 'none';
+  }
+
+  async function analyze() {
+    const url = document.getElementById('url-input').value.trim().replace(/\/$/, '');
+    if (!url) {
+      setConnStatus('err', 'Enter your ngrok URL first');
+      return;
+    }
+    setAnalyzing(true);
+    const fd = new FormData();
+    fd.append('image', selectedFile);
+    fd.append('cancer_type', selectedType);
+    const t0 = Date.now();
+    try {
+      const r = await fetch(proxyUrl(url, '/predict'), { method: 'POST', body: fd });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const data = await r.json();
+      showResult(data, Date.now() - t0);
+    } catch(e) {
+      setAnalyzing(false);
+      document.getElementById('result-loading').style.display = 'none';
+      document.getElementById('result-empty').style.display = 'flex';
+      document.getElementById('result-empty').innerHTML =
+        '<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="var(--accent)" stroke-width="1.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>' +
+        '<span style="color:var(--accent)">Error: ' + e.message + '</span>';
+    }
+  }
+
+  function showResult(data, ms) {
     setAnalyzing(false);
-    document.getElementById('result-loading').style.display = 'none';
-    document.getElementById('result-empty').style.display = 'flex';
-    document.getElementById('result-empty').innerHTML = '<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="var(--accent)" stroke-width="1.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span style="color:var(--accent)">Error: ' + e.message + '</span>';
+    const isCancer = data.prediction !== 'normal' && data.prediction !== 'non-cancerous';
+    const conf = Math.round((data.confidence || 0.5) * 100);
+    const labelName = data.label_name || (isCancer ? 'Malignant' : 'Benign');
+
+    const banner = document.getElementById('verdict-banner');
+    banner.className = 'result-verdict-banner ' + (isCancer ? 'cancer' : 'normal');
+    document.getElementById('verdict-label').textContent = isCancer ? 'Positive — Cancer Detected' : 'Negative — No Cancer Found';
+    document.getElementById('verdict-text').textContent = isCancer ? 'Malignant' : 'Benign';
+    document.getElementById('verdict-sub').textContent = isCancer ? labelName : 'Normal tissue';
+
+    document.getElementById('conf-pct').textContent = conf + '%';
+    const bar = document.getElementById('conf-bar');
+    bar.style.width = '0%';
+    bar.className = 'conf-bar-fill ' + (isCancer ? 'cancer' : 'normal');
+    setTimeout(() => bar.style.width = conf + '%', 50);
+
+    const typeLabel = selectedType === 'prostate' ? 'Prostate' : 'Ovarian';
+    document.getElementById('d-type').textContent = typeLabel;
+    document.getElementById('d-class').textContent = labelName;
+    document.getElementById('d-class').className = 'detail-val ' + (isCancer ? 'cancer-tag' : 'normal-tag');
+    document.getElementById('d-time').textContent = ms + 'ms';
+    document.getElementById('result-time').textContent = new Date().toLocaleTimeString();
+
+    const subtypeRow = document.getElementById('d-subtype-row');
+    if (selectedType === 'ovarian' && isCancer) {
+      subtypeRow.style.display = 'flex';
+      document.getElementById('d-subtype').textContent = labelName;
+    } else {
+      subtypeRow.style.display = 'none';
+    }
+
+    document.getElementById('result-content').style.display = 'block';
+
+    scanCount++; if (isCancer) cancerCount++; else normalCount++;
+    document.getElementById('stat-total').textContent = scanCount;
+    document.getElementById('stat-cancer').textContent = cancerCount;
+    document.getElementById('stat-normal').textContent = normalCount;
+
+    addHistory(isCancer, conf, typeLabel, labelName);
   }
-}
 
-function showResult(data, ms) {
-  setAnalyzing(false);
-  const isCancer = data.prediction !== 'normal' && data.prediction !== 'non-cancerous';
-  const conf = Math.round((data.confidence || 0.5) * 100);
-  const labelName = data.label_name || (isCancer ? 'Malignant' : 'Benign');
-
-  const banner = document.getElementById('verdict-banner');
-  banner.className = 'result-verdict-banner ' + (isCancer ? 'cancer' : 'normal');
-  document.getElementById('verdict-label').textContent = isCancer ? 'Positive — Cancer Detected' : 'Negative — No Cancer Found';
-  document.getElementById('verdict-text').textContent = isCancer ? 'Malignant' : 'Benign';
-  document.getElementById('verdict-sub').textContent = isCancer ? labelName : 'Normal tissue';
-
-  document.getElementById('conf-pct').textContent = conf + '%';
-  const bar = document.getElementById('conf-bar');
-  bar.style.width = '0%';
-  bar.className = 'conf-bar-fill ' + (isCancer ? 'cancer' : 'normal');
-  setTimeout(() => bar.style.width = conf + '%', 50);
-
-  const typeLabel = selectedType === 'prostate' ? 'Prostate' : 'Ovarian';
-  document.getElementById('d-type').textContent = typeLabel;
-  document.getElementById('d-class').textContent = labelName;
-  document.getElementById('d-class').className = 'detail-val ' + (isCancer ? 'cancer-tag' : 'normal-tag');
-  document.getElementById('d-time').textContent = ms + 'ms';
-  document.getElementById('result-time').textContent = new Date().toLocaleTimeString();
-
-  const subtypeRow = document.getElementById('d-subtype-row');
-  if (selectedType === 'ovarian' && isCancer) {
-    subtypeRow.style.display = 'flex';
-    document.getElementById('d-subtype').textContent = labelName;
-  } else {
-    subtypeRow.style.display = 'none';
+  function addHistory(isCancer, conf, type, label) {
+    const list = document.getElementById('history-list');
+    const empty = list.querySelector('.history-empty');
+    if (empty) empty.remove();
+    const item = document.createElement('div');
+    item.className = 'history-item';
+    item.innerHTML = `
+      <div class="history-dot ${isCancer ? 'cancer' : 'normal'}"></div>
+      <div class="history-label">${type} · ${label}</div>
+      <div class="history-conf">${conf}%</div>
+    `;
+    list.insertBefore(item, list.firstChild);
+    if (list.children.length > 6) list.removeChild(list.lastChild);
   }
 
-  document.getElementById('result-content').style.display = 'block';
-
-  // Update stats
-  scanCount++; if (isCancer) cancerCount++; else normalCount++;
-  document.getElementById('stat-total').textContent = scanCount;
-  document.getElementById('stat-cancer').textContent = cancerCount;
-  document.getElementById('stat-normal').textContent = normalCount;
-
-  // History
-  addHistory(isCancer, conf, typeLabel, labelName);
-}
-
-function addHistory(isCancer, conf, type, label) {
-  const list = document.getElementById('history-list');
-  const empty = list.querySelector('.history-empty');
-  if (empty) empty.remove();
-
-  const item = document.createElement('div');
-  item.className = 'history-item';
-  item.innerHTML = `
-    <div class="history-dot ${isCancer ? 'cancer' : 'normal'}"></div>
-    <div class="history-label">${type} · ${label}</div>
-    <div class="history-conf">${conf}%</div>
-  `;
-  list.insertBefore(item, list.firstChild);
-  if (list.children.length > 6) list.removeChild(list.lastChild);
-}
-
-function clearHistory() {
-  document.getElementById('history-list').innerHTML = '<div class="history-empty">No scans yet this session</div>';
-  scanCount = 0; cancerCount = 0; normalCount = 0;
-  document.getElementById('stat-total').textContent = '0';
-  document.getElementById('stat-cancer').textContent = '0';
-  document.getElementById('stat-normal').textContent = '0';
-}
+  function clearHistory() {
+    document.getElementById('history-list').innerHTML = '<div class="history-empty">No scans yet this session</div>';
+    scanCount = 0; cancerCount = 0; normalCount = 0;
+    document.getElementById('stat-total').textContent = '0';
+    document.getElementById('stat-cancer').textContent = '0';
+    document.getElementById('stat-normal').textContent = '0';
+  }
 </script>
 </body>
 </html>
